@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spinning Cat!</title>
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Bubblegum Sans', cursive, sans-serif;
+    background: #ff90b3;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.4s ease;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  h1 {
+    color: #fff;
+    font-size: 3rem;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+    margin-bottom: 0.5rem;
+  }
+
+  .cat-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .cat {
+    width: 250px;
+    height: 250px;
+    animation: spin var(--spin-duration, 2s) linear infinite;
+    animation-direction: var(--spin-direction, normal);
+    cursor: pointer;
+    transition: width 0.15s, height 0.15s;
+    filter: drop-shadow(4px 4px 8px rgba(0,0,0,0.2));
+  }
+
+  .cat.bounce {
+    animation: spin var(--spin-duration, 2s) linear infinite, bounce 0.35s ease;
+    animation-direction: var(--spin-direction, normal), normal;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes bounce {
+    0%   { transform: scale(1) rotate(0deg); }
+    40%  { transform: scale(1.35); }
+    100% { transform: scale(1); }
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 10px 30px;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .btn {
+    font-family: 'Bubblegum Sans', cursive, sans-serif;
+    font-size: 1.3rem;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    color: #fff;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.15);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15), 0 6px 12px rgba(0,0,0,0.1);
+    transition: transform 0.1s, box-shadow 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .btn-slow    { background: #5cb8e6; }
+  .btn-normal  { background: #4ecb71; }
+  .btn-fast    { background: #f25c54; }
+  .btn-color   { background: #b56cef; }
+  .btn-reverse { background: #f5a623; }
+  .btn-sound   { background: #ff6b9d; }
+
+  @media (max-width: 500px) {
+    h1 { font-size: 2rem; }
+    .cat { width: 180px; height: 180px; }
+    .btn { font-size: 1.1rem; padding: 12px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Spinning Cat!</h1>
+
+<div class="cat-container">
+  <!-- Inline SVG cat -->
+  <svg class="cat" id="cat" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- Ears -->
+    <polygon points="40,90 55,20 80,75" fill="#f5a623"/>
+    <polygon points="50,80 60,30 75,70" fill="#ffcf7a"/>
+    <polygon points="160,90 145,20 120,75" fill="#f5a623"/>
+    <polygon points="150,80 140,30 125,70" fill="#ffcf7a"/>
+    <!-- Head -->
+    <ellipse cx="100" cy="100" rx="65" ry="55" fill="#f5a623"/>
+    <!-- Eyes -->
+    <ellipse cx="78" cy="90" rx="10" ry="12" fill="#fff"/>
+    <ellipse cx="122" cy="90" rx="10" ry="12" fill="#fff"/>
+    <ellipse cx="78" cy="92" rx="6" ry="8" fill="#3a3a3a"/>
+    <ellipse cx="122" cy="92" rx="6" ry="8" fill="#3a3a3a"/>
+    <circle cx="76" cy="88" r="2.5" fill="#fff"/>
+    <circle cx="120" cy="88" r="2.5" fill="#fff"/>
+    <!-- Nose -->
+    <polygon points="100,103 95,110 105,110" fill="#ff6b9d"/>
+    <!-- Mouth -->
+    <path d="M95,112 Q100,120 105,112" fill="none" stroke="#3a3a3a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M88,112 Q92,116 95,112" fill="none" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M105,112 Q108,116 112,112" fill="none" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Whiskers -->
+    <line x1="25" y1="100" x2="68" y2="105" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="28" y1="112" x2="68" y2="110" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="132" y1="105" x2="175" y2="100" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="132" y1="110" x2="172" y2="112" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Cheeks -->
+    <circle cx="68" cy="110" r="8" fill="#ffcf7a" opacity="0.5"/>
+    <circle cx="132" cy="110" r="8" fill="#ffcf7a" opacity="0.5"/>
+    <!-- Body -->
+    <ellipse cx="100" cy="165" rx="45" ry="30" fill="#f5a623"/>
+    <!-- Paws -->
+    <ellipse cx="75" cy="190" rx="14" ry="8" fill="#ffcf7a"/>
+    <ellipse cx="125" cy="190" rx="14" ry="8" fill="#ffcf7a"/>
+    <!-- Tail -->
+    <path d="M145,165 Q175,140 165,110" fill="none" stroke="#f5a623" stroke-width="10" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<div class="buttons">
+  <button class="btn btn-slow" onclick="setSpeed('slow')">🐢 Slow</button>
+  <button class="btn btn-normal" onclick="setSpeed('normal')">🐱 Normal</button>
+  <button class="btn btn-fast" onclick="setSpeed('fast')">🚀 FAST!</button>
+  <button class="btn btn-color" onclick="changeColor()">🎨 Color!</button>
+  <button class="btn btn-reverse" onclick="toggleReverse()">🔄 Reverse!</button>
+  <button class="btn btn-sound" onclick="playMeow()">🔊 Meow!</button>
+</div>
+
+<script>
+  const cat = document.getElementById('cat');
+  const colors = ['#ff90b3', '#ffe066', '#87ceeb', '#90ee90', '#d8b4fe', '#ffb347', '#ff6b6b'];
+  let colorIndex = 0;
+  let reversed = false;
+
+  // Speed control
+  function setSpeed(speed) {
+    const durations = { slow: '5s', normal: '2s', fast: '0.3s' };
+    cat.style.setProperty('--spin-duration', durations[speed]);
+  }
+
+  // Background color cycle
+  function changeColor() {
+    colorIndex = (colorIndex + 1) % colors.length;
+    document.body.style.background = colors[colorIndex];
+  }
+
+  // Reverse spin direction
+  function toggleReverse() {
+    reversed = !reversed;
+    cat.style.setProperty('--spin-direction', reversed ? 'reverse' : 'normal');
+  }
+
+  // Bounce on click
+  cat.addEventListener('click', () => {
+    cat.classList.remove('bounce');
+    // Force reflow so the animation restarts
+    void cat.offsetWidth;
+    cat.classList.add('bounce');
+  });
+  cat.addEventListener('animationend', (e) => {
+    if (e.animationName === 'bounce') cat.classList.remove('bounce');
+  });
+
+  // Meow sound via Web Audio API (synthesized)
+  function playMeow() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.type = 'sine';
+      const now = ctx.currentTime;
+      // Slide pitch up then down to mimic a meow
+      osc.frequency.setValueAtTime(400, now);
+      osc.frequency.linearRampToValueAtTime(700, now + 0.15);
+      osc.frequency.linearRampToValueAtTime(500, now + 0.35);
+      osc.frequency.linearRampToValueAtTime(350, now + 0.5);
+
+      gain.gain.setValueAtTime(0.4, now);
+      gain.gain.linearRampToValueAtTime(0.3, now + 0.3);
+      gain.gain.linearRampToValueAtTime(0, now + 0.5);
+
+      osc.start(now);
+      osc.stop(now + 0.5);
+    } catch (e) {
+      // Silently fail if Web Audio isn't available
+    }
+  }
+</script>
+</body>
+</html>
